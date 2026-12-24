@@ -9,4 +9,4 @@ npm install
 npm run dev
 ```
 
-The approved landing page brief is in `docs/design/`. This project is not deployed or published.
+The approved landing page brief is in `docs/design/`. The source repository is public; the website has not been deployed.

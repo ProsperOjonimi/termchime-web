@@ -3,7 +3,7 @@
 
 Prosper Joseph Ojonimi | Product design and implementation brief | v1.0 | 23 December 2026
 
-Status: proposed visual direction for review. Build the marketing site locally in a separate repository (`termchime-web` is the suggested name). The CLI product will be built later, independently, using the free coding workflow. Codex may be used for the website. No deployment, publication, or CLI development is authorized by this brief.
+Status: approved visual direction. Build the marketing site locally in a separate repository (`termchime-web` is the suggested name). The CLI product will be built later, independently, using the free coding workflow. Codex may be used for the website. No deployment, publication, or CLI development is authorized by this brief.
 
 ## 01 | Product positioning and scope
 
@@ -51,8 +51,8 @@ Warm paper canvas, charcoal ink, a single indigo accent and a dark terminal figu
 ### Identity and tone
 
 - Name is always **TermChime**, tagline **Give your terminal a voice.** Use a simple medium-weight wordmark; no trademark or availability claim.
-- Proposed mark: a restrained terminal chevron paired with a short upright stroke and two subtle offset arcs suggesting a chime. Draw an original single-color SVG on a 24 × 24 grid, 1.75–2 px stroke, rounded caps, no surrounding gradient or copied logo. Test at 16, 24 and 48 px, light/dark and monochrome. The wordmark must stand alone if the mark is not approved. Propose two quick variants for approval; do not finalize an identity by default.
-- Typography should signal care, not decoration. Readable proportional font for headings and prose; monospaced type only for role labels, terminal content and figure numbers. Proposed: Space Grotesk (display), Inter (body), IBM Plex Mono (terminal). Use freely licensed, locally hosted WOFF2 files with license notices after verifying license and available glyphs; system sans/mono fallback. Do not download proprietary font files. Three families maximum; use only necessary weights.
+- Approved mark: five varied-height rounded strokes forming a compact voice waveform. Draw it as an original, single-color SVG on a 24 × 24 grid with rounded caps and no surrounding gradient or copied artwork. Test at 16, 24 and 48 px, light/dark and monochrome. Pair it with the medium-weight TermChime wordmark.
+- Typography should signal care, not decoration. Manrope is locally hosted for display text, prose and controls. Terminal content uses a system monospace stack. The bundled Latin WOFF2 weights are 400, 600 and 700, and the SIL Open Font License is included at `public/fonts/OFL-Manrope.txt`.
 - Voice: short, conversational, concrete, technically honest. Avoid phrases such as “revolutionize your workflow,” “supercharge,” “10x,” “seamless,” “ultimate” and vague claims about speed, security or intelligence. Use the words developers use: agent, session, transcript, review, approval. No forced jargon.
 
 ## 04 | Design system — recommended tokens
@@ -86,7 +86,7 @@ Calculated WCAG contrast for base token pairs: main text on canvas 16.62:1; mute
 
 ## 05 | Information architecture and exact copy direction
 
-One responsive page. At the local stage top nav links are real anchors: How it works, Principles, FAQ. Wordmark returns to top. CTA scrolls to the demonstration. GitHub/Docs links may be added only when the actual destinations exist; no dead buttons. Suggested public information architecture later: homepage `/`, external repository/docs, no account.
+One responsive page. Desktop navigation links to How it works, Principles and FAQ. On narrow screens, a menu button reveals those links and closes after selection or Escape. The conversation panel is already visible in the hero, so it does not need a duplicate navigation link. The wordmark returns to the top. The hero's primary action is `View the repo` with the GitHub mark and a temporary local target until the main app repository exists. `See how it works` scrolls to the workflow. Suggested public information architecture later: homepage `/`, external repository/docs, no account.
 
 ### 1. Hero — the product in one glance
 
@@ -96,7 +96,7 @@ Headline: `Give your terminal a voice.`
 
 Supporting line: `Talk through ideas, ask questions about code, and hear your coding agent respond. Stay in the terminal, with the conversation right in front of you.`
 
-Primary CTA: `See how it works` (jumps to #demo). Secondary: `Explore the workflow` (jumps to #how-it-works) or omit if it competes. Small note: `Designed for OpenCode first · Push-to-talk · Local-first speech` (all design intent). No “Coming soon” label on this private local page.
+Primary CTA: `View the repo` with the GitHub mark; use a temporary local target until the main app repository exists. Secondary CTA: `See how it works` (jumps to #how-it-works). No “Coming soon” label on this private local page.
 
 Composition: at desktop, start main content 80–96 px after header. Left five columns: headline two or three lines, supporting copy and action. Right seven columns: a carefully built terminal figure approx. 640 × 410 px, centered vertically with text. Let a faint 32 px grid fade at the bounds of the right illustration, no heavy background. Add a tiny caption outside: `FIG. 01 / EXAMPLE CONVERSATION`. At 390 px, text and CTA first, terminal below with no horizontal scroll; at 768–1023 px use stacked layout unless both columns remain readable. Avoid first-screen clutter; the visitor should see the terminal or its beginning.
 
@@ -124,18 +124,18 @@ Eyebrow `01 / THE LOOP`. Heading: `Talk it through. Keep it in view.` Body: `Ter
 
 Show a thin connected flow diagram using local HTML/CSS/SVG: `Microphone → Speech-to-text → Existing agent → Text-to-speech → Speaker`, with the transcript and approval checkpoint visible. Label local speech as design intent; the agent may use its own network/model provider. Do not imply offline inference of the coding agent.
 
-### 3. Use cases
+### 3. Use cases, omitted
 
-Eyebrow `02 / WHERE IT FITS`. Heading: `A conversation, not another interface to learn.` Use two editorial rows with cropped transcript examples and explanatory text. First: `Think through a feature` / “What would change if we used a simpler data model?” Second: `Understand the code` / “Explain why this function needs a generic.” Show follow-up questions or a paused approval request. The contrast to ordinary typing should be obvious. Do not cram in every possible use case or suggest fully autonomous multi-agent execution.
+The standalone use-cases section was removed because its examples repeated the hero conversation and did not add distinct information.
 
 ### 4. Principles (#principles)
 
-Eyebrow `03 / BUILT FOR CONTROL`. Heading: `Your agent. Your code. Your call.` Four concise rows separated by hairlines, each with an original simple icon and one sentence:
+Heading: `Your agent. Your code. Your call.` Four concise editorial rows separated by hairlines. Keep the language direct and accurate to the intended product direction:
 
-- `Keep your existing agent.` OpenCode is the initial integration target.
-- `See what was said.` The visible transcript keeps text and speech aligned.
-- `Stay in control.` Commands and file changes keep the agent's native approval boundaries.
-- `Local-first by design.` The aim is to process speech locally and avoid mandatory paid voice services; the agent's own model access is separate.
+- `Bring your existing agent.` OpenCode is the first integration target.
+- `Review before you send.` The visible transcript can be checked before it reaches the agent.
+- `Keep approvals in your hands.` Command and file change approvals stay with the coding agent's native controls.
+- `Keep speech local where practical.` Speech processing is designed to run locally where practical; the coding agent may still use its own networked model provider.
 
 No absolute statement such as “nothing leaves your machine” until the full data path is verified. No performance metrics, unsupported OS badges or claims that it is already independent of all paid services.
 
@@ -145,7 +145,7 @@ Use a single-column accordion (accessible `details` / `summary` or equivalent). 
 
 ### 6. Closing and footer
 
-Heading `Give your terminal a voice.` One action `Replay the demo` or `Back to top` while private. Later, substitute a verified install/get-started link and actual GitHub repository. Footer: wordmark, one brief sentence about the tool, back-to-top link. No mailing list, Discord link, social icons with no destinations, or fabricated licensing language. Keep creator credit optional and honest.
+Heading `Give your terminal a voice.` Footer: wordmark, one brief sentence about the tool and a back-to-top link. The repository action lives in the hero. Add its actual destination after the main app repository exists. No mailing list, Discord link, social icons with no destinations, or fabricated licensing language. Keep creator credit optional and honest.
 
 ## 06 | Component inventory and states
 

@@ -1,7 +1,7 @@
 type SectionHeadingProps = {
-  description: string;
+  description?: string;
   id: string;
-  index: string;
+  index?: string;
   title: string;
 };
 
@@ -12,10 +12,10 @@ export function SectionHeading({
   title,
 }: SectionHeadingProps) {
   return (
-    <header className="section-heading">
-      <p className="eyebrow">{index}</p>
+    <header className={`section-heading${description ? "" : " section-heading--single"}`}>
+      {index && <p className="eyebrow">{index}</p>}
       <h2 id={id}>{title}</h2>
-      <p className="section-heading__description">{description}</p>
+      {description && <p className="section-heading__description">{description}</p>}
     </header>
   );
 }
